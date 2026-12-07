@@ -1,79 +1,16 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Chami Shop - متجر إكسسوارات الهواتف في الجزائر">
-  <title>CHAMI SHOP | إكسسوارات الهواتف</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111"><title>CHAMI SHOP | إكسسوارات الهواتف</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="announcement">✨ مرحباً بكم في CHAMI SHOP — الجودة والأناقة في مكان واحد</div>
-  <header class="header">
-    <a class="brand" href="#"><span class="brand-mark">C</span><span>CHAMI <b>SHOP</b><small>ACCESSORIES & MORE</small></span></a>
-    <nav><a href="#home">الرئيسية</a><a href="#products">المنتجات</a><a href="#about">من نحن</a><a href="#contact">اتصل بنا</a></nav>
-    <button class="cart-button" id="cart-open" aria-label="فتح السلة">السلة <span id="cart-count">0</span></button>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-copy">
-        <span class="eyebrow">CHAMI SHOP • متجر إكسسوارات الهواتف</span>
-        <h1>خلّي هاتفك<br><em>يعكس أناقتك.</em></h1>
-        <p>اكتشف تشكيلة مختارة من أغطية الهواتف، الشواحن، السماعات والإكسسوارات اليومية.</p>
-        <a class="gold-button" href="#products">اكتشف المنتجات <span>←</span></a>
-        <div class="hero-note"><span class="dot"></span> اطلب بسهولة عبر واتساب</div>
-      </div>
-      <div class="hero-art">
-        <div class="halo"></div>
-        <div class="phone phone-back"><div class="camera"></div></div>
-        <div class="phone phone-front"><div class="screen-glow"></div><div class="speaker"></div></div>
-        <div class="floating-tag">STYLE<br><b>YOUR</b><br>PHONE</div>
-      </div>
-    </section>
-
-    <section class="benefits">
-      <div><span>✦</span><b>منتجات متنوعة</b><small>كل ما يحتاجه هاتفك</small></div>
-      <div><span>◈</span><b>طلب سهل</b><small>مباشرة عبر واتساب</small></div>
-      <div><span>✓</span><b>خدمة ودودة</b><small>نحن هنا لمساعدتك</small></div>
-    </section>
-
-    <section class="products-section" id="products">
-      <div class="section-heading"><div><span class="eyebrow">اختياراتنا</span><h2>تسوّق <em>منتجاتنا</em></h2></div><p>اختر المنتج الذي يناسبك وأضفه إلى سلتك.</p></div>
-      <div class="filters" id="filters">
-        <button class="filter active" data-category="all">الكل</button>
-        <button class="filter" data-category="cases">أغطية الهواتف</button>
-        <button class="filter" data-category="chargers">شواحن وكابلات</button>
-        <button class="filter" data-category="audio">سماعات</button>
-        <button class="filter" data-category="protection">حماية الشاشة</button>
-      </div>
-      <p class="products-status" id="products-status" role="status" aria-live="polite">جارٍ تحميل المنتجات…</p>
-      <div class="product-grid" id="product-grid"></div>
-    </section>
-
-    <section class="promo" id="about">
-      <div class="promo-symbol">C<span>.</span></div>
-      <div><span class="eyebrow">CHAMI SHOP</span><h2>إكسسوارات تضيف<br><em>لمستك الخاصة.</em></h2><p>متجرك لاكتشاف إكسسوارات عملية وأنيقة لهاتفك. تصفح المنتجات وأرسل طلبك بسهولة.</p></div>
-    </section>
-  </main>
-
-  <footer id="contact">
-    <div class="footer-brand">CHAMI <b>SHOP</b></div>
-    <p>شكراً لزيارتكم. يسعدنا استقبال طلباتكم واستفساراتكم.</p>
-    <a class="whatsapp-link" href="https://wa.me/213673898183" target="_blank" rel="noopener">تواصل معنا عبر WhatsApp</a>
-    <small>© <span id="year"></span> CHAMI SHOP — جميع الحقوق محفوظة</small>
-  </footer>
-
-  <div class="overlay" id="overlay"></div>
-  <aside class="cart-drawer" id="cart-drawer" aria-label="سلة المشتريات">
-    <div class="drawer-head"><h3>سلة المشتريات</h3><button id="cart-close" aria-label="إغلاق">✕</button></div>
-    <div id="cart-items" class="cart-items"><p class="empty">سلتك فارغة حالياً.</p></div>
-    <div class="drawer-bottom"><div class="total"><span>المجموع</span><b id="cart-total">0 دج</b></div><button class="gold-button checkout" id="checkout">اطلب عبر واتساب</button><small>سيتم إرسال تفاصيل طلبك إلى المتجر عبر واتساب.</small></div>
-  </aside>
-
-  <script src="script.js"></script>
-</body>
-</html>
+<header class="top"><a class="brand" href="#">CHAMI <span>SHOP</span></a><nav><a href="#products">المنتجات</a><a href="#about">من نحن</a></nav><button id="cartOpen" class="gold">السلة <b id="cartCount">0</b></button></header>
+<section class="hero"><div><p class="eyebrow">CHAMI SHOP</p><h1>كل ما يحتاجه<br><em>هاتفك</em> في مكان واحد</h1><p>إكسسوارات مختارة، أسعار مناسبة، وطلب سهل عبر واتساب.</p><a class="btn" href="#products">تسوق الآن</a></div><div class="hero-mark">CS</div></section>
+<main id="products" class="wrap"><div class="section-head"><div><p class="eyebrow">تشكيلتنا</p><h2>منتجات المتجر</h2></div><input id="search" placeholder="ابحث عن منتج..."></div><div id="status" class="status">جارٍ تحميل المنتجات...</div><div id="grid" class="grid"></div></main>
+<section id="about" class="about"><h2>CHAMI SHOP</h2><p>متجرك لإكسسوارات الهواتف.</p><a href="https://wa.me/213673898183" target="_blank" rel="noopener">تواصل معنا عبر واتساب</a></section>
+<footer>© <span id="year"></span> CHAMI SHOP</footer>
+<div id="shade" class="shade"></div><aside id="cart" class="cart"><div class="cart-head"><h3>سلة المشتريات</h3><button id="cartClose">✕</button></div><div id="cartItems"></div><div class="cart-foot"><b>المجموع: <span id="total">0 دج</span></b><button id="checkout" class="btn">اطلب عبر واتساب</button></div></aside>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
