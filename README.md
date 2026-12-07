@@ -1,23 +1,33 @@
 # CHAMI SHOP
 
-متجر إكسسوارات هواتف عربي ثابت، جاهز للنشر على GitHub Pages.
+متجر عربي RTL لإكسسوارات الهواتف، منشور عبر GitHub Pages.
 
-## محتويات المشروع
-- `index.html`: هيكل الموقع.
+## الملفات
+- `index.html`: بنية المتجر.
 - `style.css`: التصميم المتجاوب.
-- `script.js`: المنتجات والسلة والطلب عبر واتساب.
+- `script.js`: السلة، الطلب عبر واتساب، وجلب المنتجات من Supabase.
 
-## قبل النشر
-1. افتح `script.js` وعدّل قائمة `products` بأسماء منتجاتك وأسعارها.
-2. رقم واتساب الحالي مضبوط على `213673898183` ويمكن تغييره في `WHATSAPP_NUMBER`.
-3. استبدل الرموز التعبيرية بصور منتجات حقيقية لاحقاً إن رغبت.
+## إعداد Supabase
+تم ضبط عنوان المشروع والمفتاح العام (publishable) في أعلى `script.js`.
 
-## النشر على GitHub Pages
-1. أنشئ مستودعاً جديداً باسم `chami-shop` على GitHub.
-2. ارفع الملفات الثلاثة `index.html`, `style.css`, `script.js` وملف README.
-3. افتح **Settings → Pages**.
-4. من **Build and deployment** اختر **Deploy from a branch**.
-5. اختر الفرع `main` والمجلد `/ (root)` ثم اضغط **Save**.
-6. انتظر قليلاً وسيظهر رابط موقعك في صفحة Pages.
+جدول `public.products` المستخدم من الموقع يحتوي على الأعمدة:
+`id, name, description, price, image_url, category, stock, is_active, created_at`.
 
-الموقع واجهة متجر ثابتة؛ الطلبات تُرسل إلى واتساب. لا يحتوي على لوحة إدارة أو دفع إلكتروني أو قاعدة بيانات.
+القيم المقترحة لحقل `category` تطابق أزرار التصنيف:
+- `cases` أغطية الهواتف
+- `chargers` شواحن وكابلات
+- `audio` سماعات
+- `protection` حماية الشاشة
+
+يقرأ المتجر المنتجات التي يكون `is_active = true` فقط. ضع رابط الصورة العام من Storage في `image_url`، واجعل ملفات صور المنتجات داخل bucket باسم `products`.
+
+## مهم للأمان
+- لا تضع `service_role` أو أي Secret key داخل ملفات الموقع.
+- يجب أن تبقى RLS مفعّلة على الجداول.
+- المفتاح الموجود في `script.js` هو publishable key فقط؛ صلاحيات الوصول الفعلية يحددها RLS.
+
+## النشر
+ارفع الملفات الأربعة إلى مستودع GitHub نفسه، مع استبدال النسخ القديمة، ثم انتظر تحديث GitHub Pages وأعد تحميل الموقع.
+
+## إضافة منتج
+من Supabase افتح Table Editor ثم `products` وأضف صفاً جديداً، واجعل `is_active` مفعّلاً. ارفع الصورة إلى Storage bucket `products` ثم ضع Public URL في `image_url`.
