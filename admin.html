@@ -1,1 +1,93 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إدارة CHAMI SHOP</title><link rel="stylesheet" href="style.css"></head><body><header class="top"><a class="brand" href="index.html">CHAMI <span>SHOP</span> / الإدارة</a><a href="index.html">المتجر</a></header><main class="wrap"><h1>لوحة إدارة المتجر</h1><section id="loginBox" class="card info"><h2>تسجيل دخول المسؤول</h2><input id="email" type="email" placeholder="البريد الإلكتروني"><input id="password" type="password" placeholder="كلمة المرور"><button id="login" class="btn">دخول</button><p id="msg" class="status"></p></section><section id="panel" hidden><h2>إضافة منتج</h2><div class="card info"><input id="name" placeholder="اسم المنتج"><input id="price" type="number" min="0" placeholder="السعر بالدينار"><input id="category" placeholder="التصنيف مثل audio أو cases"><input id="stock" type="number" min="0" placeholder="الكمية"><textarea id="description" placeholder="وصف المنتج"></textarea><input id="photo" type="file" accept="image/*"><button id="save" class="btn">حفظ المنتج</button><button id="logout">تسجيل الخروج</button><p id="adminMsg"></p></div><h2>المنتجات الحالية</h2><div id="adminProducts"></div></section></main><script src="config.js"></script><script src="admin.js"></script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100d18">
+  <title>لوحة التحكم | CHAMI SHOP</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm">
+      <div class="logo-mark">CS</div>
+      <p class="eyebrow">CHAMI SHOP</p>
+      <h1>مرحباً بعودتك</h1>
+      <p class="muted">سجّل الدخول لإدارة متجرك</p>
+      <label>البريد الإلكتروني<input id="email" type="email" autocomplete="username" required placeholder="admin@example.com"></label>
+      <label>كلمة المرور<input id="password" type="password" autocomplete="current-password" required placeholder="••••••••"></label>
+      <button class="primary-btn full" type="submit" id="loginBtn">تسجيل الدخول</button>
+      <p class="feedback" id="loginMessage" role="status"></p>
+    </form>
+  </div>
+
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html"><span class="brand-icon">CS</span><span>CHAMI <b>SHOP</b><small>لوحة الإدارة</small></span></a>
+      <div class="side-label">القائمة الرئيسية</div>
+      <button class="nav-link active" data-view="overview"><span>▦</span> نظرة عامة</button>
+      <button class="nav-link" data-view="products"><span>▣</span> المنتجات</button>
+      <button class="nav-link" data-view="orders"><span>▤</span> الطلبات <i id="ordersBadge">0</i></button>
+      <div class="sidebar-bottom">
+        <a class="nav-link" href="index.html"><span>↗</span> عرض المتجر</a>
+        <button class="nav-link logout" id="logoutBtn"><span>⇥</span> تسجيل الخروج</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="فتح القائمة">☰</button>
+        <div><p class="eyebrow">مساحة العمل</p><h2 id="pageTitle">نظرة عامة</h2></div>
+        <div class="admin-chip"><span class="online-dot"></span><span id="adminEmail">المسؤول</span></div>
+      </header>
+
+      <section class="view active" id="overviewView">
+        <div class="welcome-panel">
+          <div><p class="eyebrow">أهلاً بك في CHAMI SHOP</p><h1>إدارة متجرك، <em>بكل سهولة.</em></h1><p>تابع المنتجات والطلبات من مكان واحد.</p></div>
+          <div class="welcome-symbol">CS</div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon purple">▣</div><p>إجمالي المنتجات</p><strong id="statProducts">—</strong><small>المنتجات المسجلة</small></article>
+          <article class="stat-card"><div class="stat-icon gold">▤</div><p>إجمالي الطلبات</p><strong id="statOrders">—</strong><small>كل الطلبات المسجلة</small></article>
+          <article class="stat-card"><div class="stat-icon green">◷</div><p>طلبات جديدة</p><strong id="statNewOrders">—</strong><small>تحتاج إلى متابعة</small></article>
+          <article class="stat-card"><div class="stat-icon blue">دج</div><p>قيمة الطلبات</p><strong id="statRevenue">—</strong><small>مجموع القيم المسجلة</small></article>
+        </div>
+        <div class="content-card">
+          <div class="card-heading"><div><h3>آخر الطلبات</h3><p>أحدث الطلبات المسجلة في المتجر</p></div><button class="text-btn" data-go="orders">عرض الكل ←</button></div>
+          <div class="table-wrap"><table><thead><tr><th>رقم الطلب</th><th>الزبون</th><th>المجموع</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody id="recentOrders"><tr><td colspan="5" class="empty">جارٍ تحميل البيانات...</td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="view" id="productsView">
+        <div class="section-intro"><div><p class="eyebrow">كتالوج المتجر</p><h1>إدارة المنتجات</h1><p>أضف منتجاتك وعدّل الأسعار والمخزون والصور.</p></div><button class="primary-btn" id="addProductBtn">＋ إضافة منتج</button></div>
+        <div class="toolbar"><input id="productSearch" type="search" placeholder="ابحث باسم المنتج أو التصنيف..."><span id="productCount" class="muted"></span></div>
+        <div class="content-card"><div class="table-wrap"><table><thead><tr><th>المنتج</th><th>التصنيف</th><th>السعر</th><th>المخزون</th><th>الحالة</th><th>الإجراءات</th></tr></thead><tbody id="productsTable"><tr><td colspan="6" class="empty">جارٍ تحميل المنتجات...</td></tr></tbody></table></div></div>
+      </section>
+
+      <section class="view" id="ordersView">
+        <div class="section-intro"><div><p class="eyebrow">مبيعات المتجر</p><h1>إدارة الطلبات</h1><p>راجع الطلبات وحدّث حالة كل طلب.</p></div><button class="soft-btn" id="refreshOrders">↻ تحديث</button></div>
+        <div class="toolbar"><input id="orderSearch" type="search" placeholder="ابحث برقم الطلب أو اسم الزبون..."><select id="orderFilter"><option value="">كل الحالات</option><option>جديد</option><option>قيد المعالجة</option><option>تم الشحن</option><option>مكتمل</option><option>ملغي</option></select></div>
+        <div class="content-card"><div class="table-wrap"><table><thead><tr><th>رقم الطلب</th><th>الزبون</th><th>الهاتف</th><th>العنوان</th><th>المجموع</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody id="ordersTable"><tr><td colspan="7" class="empty">جارٍ تحميل الطلبات...</td></tr></tbody></table></div></div>
+      </section>
+      <p class="global-message" id="globalMessage" role="status"></p>
+    </main>
+  </div>
+
+  <dialog id="productDialog" class="modal">
+    <form id="productForm" class="modal-card">
+      <div class="modal-heading"><div><p class="eyebrow">كتالوج المتجر</p><h2 id="dialogTitle">إضافة منتج جديد</h2></div><button type="button" class="close-btn" id="closeDialog">×</button></div>
+      <input type="hidden" id="productId">
+      <label>اسم المنتج<input id="productName" required maxlength="140" placeholder="مثال: سماعات بلوتوث"></label>
+      <div class="form-grid"><label>السعر بالدينار<input id="productPrice" type="number" min="0" step="0.01" required></label><label>الكمية المتوفرة<input id="productStock" type="number" min="0" step="1" value="0"></label></div>
+      <label>التصنيف<input id="productCategory" placeholder="audio أو cases أو chargers"></label>
+      <label>وصف المنتج<textarea id="productDescription" rows="3" placeholder="اكتب وصفاً مختصراً..."></textarea></label>
+      <label>صورة المنتج<input id="productPhoto" type="file" accept="image/*"></label>
+      <label class="check-label"><input id="productActive" type="checkbox" checked> عرض المنتج في المتجر</label>
+      <p class="feedback" id="productMessage" role="status"></p>
+      <div class="modal-actions"><button type="button" class="soft-btn" id="cancelDialog">إلغاء</button><button type="submit" class="primary-btn" id="saveProductBtn">حفظ المنتج</button></div>
+    </form>
+  </dialog>
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
